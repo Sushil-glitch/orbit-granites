@@ -1,0 +1,33 @@
+/*
+ * Photo slots. To add a real photograph, save it as src/assets/photos/<slot>.webp
+ * (jpg, jpeg and png also work). It replaces the labelled placeholder automatically.
+ */
+const files = import.meta.glob('../assets/photos/*.{webp,jpg,jpeg,png}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+const bySlot = Object.fromEntries(
+  Object.entries(files).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url]),
+)
+
+const slot = (label, alt, width, height) => ({ label, alt, width, height })
+
+const slots = {
+  hero: slot('Hero: stone or factory photograph', 'Precision-cut Kuppam White and Kuppam Green granite slabs at the Orbit Granites yard', 1264, 848),
+  about: slot('Cutting facility, Krishnagiri', 'Orbit Granites cutting facility and administrative office in Krishnagiri', 896, 1200),
+  'kuppam-white': slot('Kuppam White texture reference', 'Kuppam White 20 mm granite texture and architectural presentation', 896, 1200),
+  'kuppam-white-yard': slot('Kuppam White stock yard', 'Stacked precision-cut Kuppam White slabs in the stock yard', 1264, 848),
+  'kuppam-green': slot('Kuppam Green product reference', 'Kuppam Green granite kitchen showcase with natural wave patterns', 896, 1200),
+  'kuppam-green-yard': slot('Kuppam Green stock yard', 'Natural wave-patterned Kuppam Green slabs stacked in the stock yard', 948, 636),
+  selection: slot('Stone selection', 'Raw Kuppam granite block mounted on rail trolley showing natural wave veins', 896, 1200),
+  cutting: slot('Precision cutting', 'Multi-blade circular saw cutting a raw Kuppam granite block into slabs', 896, 1200),
+  polishing: slot('Surface processing and polishing', 'Skilled operators polishing Kuppam granite slabs inside the processing shed', 896, 1200),
+  inspection: slot('Slab inspection', 'Freshly cut granite slabs arranged in the yard for inspection and batch sorting', 632, 721),
+  dispatch: slot('Packaging and dispatch', 'Bundled Kuppam White and Kuppam Green slabs strapped on a flatbed lorry for delivery', 896, 1200),
+  'stock-yard': slot('Stock yard', 'Panoramic view of the Orbit Granites cutting shed, gantry crane, and stock yard', 1264, 848),
+  crane: slot('Crane handling', 'Heavy industrial overhead gantry crane at the granite facility', 896, 1200),
+  premises: slot('Premises', 'Clean granite-finished facility walkway and palm-lined campus', 1264, 848),
+}
+
+export const photo = (id) => ({ id, ...slots[id], src: bySlot[id] ?? null })

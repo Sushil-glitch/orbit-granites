@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-obsidian: #101010;
+  --color-charcoal: #191919;
+  --color-champagne: #c9a45c;
+  --color-bronze: #765a24;
+  --color-ivory: #f4f0e8;
+  --color-soft: #f7f5f0;
+  --color-stone: #a9a49b;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-obsidian); color: var(--color-soft); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; text-wrap: balance; }
+  section[id], footer[id] { scroll-margin-top: 4.5rem; }
+  #home { scroll-margin-top: 0; }
+  :focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 3px; }
+  .light :focus-visible { outline-color: var(--color-bronze); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14; }
+  .section { @apply py-20 md:py-28 lg:py-36; }
+  .light { @apply bg-ivory text-obsidian; }
+  .eyebrow { @apply text-[0.7rem] font-bold uppercase tracking-[0.28em] text-champagne; }
+  .light .eyebrow { @apply text-bronze; }
+  .title { @apply text-4xl leading-[1.05] sm:text-5xl lg:text-7xl; }
+  .lead { @apply max-w-xl text-base leading-8 text-stone; }
+  .light .lead { @apply text-obsidian/75; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 border px-6 py-3 text-center text-xs font-bold uppercase tracking-[0.14em] transition duration-300 active:translate-y-px; }
+  .btn-gold { @apply border-champagne bg-champagne text-obsidian hover:bg-transparent hover:text-champagne; }
+  .light .btn-gold { @apply border-obsidian bg-obsidian text-soft hover:bg-transparent hover:text-obsidian; }
+  .btn-line { @apply border-current hover:bg-champagne/15; }
+  .field { @apply mt-2 block min-h-12 w-full border border-obsidian/50 bg-soft px-4 py-3 text-base text-obsidian aria-[invalid=true]:border-red-700; }
+}
+
+.pending {
+  background-color: #232220;
+  background-image: repeating-linear-gradient(135deg, transparent 0 22px, rgb(201 164 92 / 0.07) 22px 23px);
+}

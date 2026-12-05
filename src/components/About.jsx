@@ -1,0 +1,42 @@
+import { motion, useReducedMotion } from 'motion/react'
+import { company } from '../data/company.js'
+import { highlights } from '../data/content.js'
+import { EASE, reveal, stagger, once } from '../lib/motion.js'
+import Heading from './Heading.jsx'
+import Photo from './Photo.jsx'
+import Reveal from './Reveal.jsx'
+import MaskImage from './MaskImage.jsx'
+
+export default function About() {
+  const reduce = useReducedMotion()
+  return (
+    <section id="about" aria-labelledby="about-title" className="light section">
+      <div className="wrap grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <MaskImage className="aspect-[4/5]"><Photo id="about" /></MaskImage>
+          <motion.p className="relative -mt-10 ml-auto flex w-fit items-end gap-4 bg-obsidian px-7 py-5 text-soft sm:-mt-16"
+            initial={{ opacity: 0, x: reduce ? 0 : 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={once}
+            transition={{ duration: 0.8, ease: EASE }}>
+            <span className="font-display text-8xl leading-[0.8] text-champagne sm:text-9xl">15</span>
+            <span className="eyebrow !text-soft">Years of<br />experience</span>
+          </motion.p>
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <Heading id="about-title" eyebrow="About Orbit Granites" title="Cut with precision in Krishnagiri." />
+          <Reveal as="p" className="lead mt-8">{company.about}</Reveal>
+          <motion.ul className="mt-12 border-t border-obsidian/15" variants={stagger} initial="hidden" whileInView="show" viewport={once}>
+            {highlights.map(([Icon, title, text]) => (
+              <motion.li key={title} variants={reveal} className="flex gap-5 border-b border-obsidian/15 py-6">
+                <Icon aria-hidden="true" className="mt-1 size-6 shrink-0 text-bronze" strokeWidth={1.3} />
+                <div>
+                  <h3 className="text-2xl">{title}</h3>
+                  <p className="mt-1 text-sm leading-7 text-obsidian/75">{text}</p>
+                </div>
+              </motion.li>
+            ))}
+          </motion.ul>
+        </div>
+      </div>
+    </section>
+  )
+}
