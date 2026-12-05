@@ -40,7 +40,7 @@ export const products = [
     character: 'Red granite with dark mineral flecks',
     photo: null,
     yardPhoto: null,
-    publicImage: './images/granites/ruby-red.webp',
+    publicImage: './images/granites/ruby-red.jpg',
     gallery: [],
   },
   {

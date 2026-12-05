@@ -68,7 +68,7 @@ export default function About() {
               transition={{ duration: 0.35, ease: EASE }}
               className="group border border-obsidian/15 bg-soft p-5 transition-colors duration-300 hover:border-bronze/60"
             >
-              <div className={person.photo ? 'aspect-[4/5] overflow-hidden bg-obsidian/5' : ''}>
+              <div className="aspect-[4/3] overflow-hidden bg-obsidian/5">
                 {person.photo ? (
                   <img
                     src={person.photo}
@@ -78,16 +78,17 @@ export default function About() {
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex items-center gap-4 border-b border-obsidian/10 pb-4">
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-bronze/35 bg-ivory text-bronze">
+                  <div
+                    role="img"
+                    aria-label={`Portrait placeholder for ${person.title}`}
+                    className="flex h-full w-full flex-col items-center justify-center border border-dashed border-obsidian/20 bg-ivory/70 p-4 text-center"
+                  >
+                    <span className="flex size-12 items-center justify-center rounded-full border border-bronze/35 bg-soft text-bronze">
                       <User aria-hidden="true" className="size-5" strokeWidth={1.4} />
                     </span>
-                    <div>
-                      <span className="block text-[0.62rem] font-bold uppercase tracking-[0.22em] text-bronze">
-                        Leadership
-                      </span>
-                      <span className="text-xs text-obsidian/60">Portrait &amp; bio editable in company.js</span>
-                    </div>
+                    <span className="mt-3 text-[0.62rem] font-bold uppercase tracking-[0.22em] text-bronze">
+                      Photo pending
+                    </span>
                   </div>
                 )}
               </div>
