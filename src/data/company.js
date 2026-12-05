@@ -19,35 +19,23 @@ export const company = {
   gstin: '33AAEF08060G1ZD',
 }
 
-const leadershipFiles = import.meta.glob('../assets/leadership/*.{webp,jpg,jpeg,png}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-const leadershipById = Object.fromEntries(
-  Object.entries(leadershipFiles).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url]),
-)
-
 export const leadership = [
   {
     id: 'zakir-hussain-s',
     name: 'Zakir Hussain S',
     title: null,
-    photo: leadershipById['zakir-hussain-s'] ?? null,
     objectPosition: 'object-top',
   },
   {
     id: 'thasneem',
     name: 'Thasneem',
     title: 'Partner',
-    photo: leadershipById['thasneem'] ?? null,
     objectPosition: 'object-top',
   },
   {
     id: 'ashwaque-hussain-z',
     name: 'Ashwaque Hussain Z',
     title: 'Managing Director & Partner',
-    photo: leadershipById['ashwaque-hussain-z'] ?? null,
     objectPosition: 'object-center',
   },
 ]

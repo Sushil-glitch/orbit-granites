@@ -31,3 +31,13 @@ const slots = {
 }
 
 export const photo = (id) => ({ id, ...slots[id], src: bySlot[id] ?? null })
+
+const leadershipFiles = import.meta.glob('../assets/leadership/*.{webp,jpg,jpeg,png}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+const leadershipById = Object.fromEntries(
+  Object.entries(leadershipFiles).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url]),
+)
+export const leadershipPhoto = (id) => leadershipById[id] ?? null

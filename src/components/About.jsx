@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { User } from 'lucide-react'
 import { company, leadership } from '../data/company.js'
 import { highlights } from '../data/content.js'
+import { leadershipPhoto } from '../data/media.js'
 import { EASE, reveal, stagger, once } from '../lib/motion.js'
 import Heading from './Heading.jsx'
 import Photo from './Photo.jsx'
@@ -60,48 +61,51 @@ export default function About() {
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
         >
-          {leadership.map((person) => (
-            <motion.li
-              key={person.id}
-              variants={{
-                hidden: { opacity: 0, y: reduce ? 0 : 18 },
-                show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.5, ease: EASE } },
-              }}
-              className="group border border-obsidian/15 bg-soft p-5 transition-colors duration-300 hover:border-bronze/60 sm:last:col-span-2 sm:last:mx-auto sm:last:w-full sm:last:max-w-[calc(50%-1rem)] lg:last:col-span-1 lg:last:max-w-none"
-            >
-              <div className="aspect-[4/5] overflow-hidden bg-obsidian/5">
-                {person.photo ? (
-                  <img
-                    src={person.photo}
-                    alt={person.title ? `${person.name}, ${person.title}` : person.name}
-                    loading="lazy"
-                    decoding="async"
-                    className={`h-full w-full object-cover ${person.objectPosition ?? 'object-center'} ${
-                      reduce ? '' : 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
-                    }`}
-                  />
-                ) : (
-                  <div
-                    role="img"
-                    aria-label={`Portrait pending for ${person.name}`}
-                    className="flex h-full w-full flex-col items-center justify-center border border-dashed border-obsidian/20 bg-ivory/70 p-4 text-center"
-                  >
-                    <span className="flex size-12 items-center justify-center rounded-full border border-bronze/35 bg-soft text-bronze">
-                      <User aria-hidden="true" className="size-5" strokeWidth={1.4} />
-                    </span>
-                    <span className="mt-3 text-[0.62rem] font-bold uppercase tracking-[0.22em] text-bronze">
-                      Portrait pending
-                    </span>
-                  </div>
-                )}
-              </div>
-              <div className="pt-5">
-                {person.title && <p className="eyebrow">{person.title}</p>}
-                <h3 className={`${person.title ? 'mt-2' : ''} text-3xl text-obsidian`}>{person.name}</h3>
-                {person.bio && <p className="mt-2 text-sm leading-7 text-obsidian/75">{person.bio}</p>}
-              </div>
-            </motion.li>
-          ))}
+          {leadership.map((person) => {
+            const portrait = leadershipPhoto(person.id)
+            return (
+              <motion.li
+                key={person.id}
+                variants={{
+                  hidden: { opacity: 0, y: reduce ? 0 : 18 },
+                  show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.5, ease: EASE } },
+                }}
+                className="group border border-obsidian/15 bg-soft p-5 transition-colors duration-300 hover:border-bronze/60 sm:last:col-span-2 sm:last:mx-auto sm:last:w-full sm:last:max-w-[calc(50%-1rem)] lg:last:col-span-1 lg:last:max-w-none"
+              >
+                <div className="aspect-[4/5] overflow-hidden bg-obsidian/5">
+                  {portrait ? (
+                    <img
+                      src={portrait}
+                      alt={person.title ? `${person.name}, ${person.title}` : person.name}
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-full w-full object-cover ${person.objectPosition ?? 'object-center'} ${
+                        reduce ? '' : 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                      }`}
+                    />
+                  ) : (
+                    <div
+                      role="img"
+                      aria-label={`Portrait pending for ${person.name}`}
+                      className="flex h-full w-full flex-col items-center justify-center border border-dashed border-obsidian/20 bg-ivory/70 p-4 text-center"
+                    >
+                      <span className="flex size-12 items-center justify-center rounded-full border border-bronze/35 bg-soft text-bronze">
+                        <User aria-hidden="true" className="size-5" strokeWidth={1.4} />
+                      </span>
+                      <span className="mt-3 text-[0.62rem] font-bold uppercase tracking-[0.22em] text-bronze">
+                        Portrait pending
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div className="pt-5">
+                  {person.title && <p className="eyebrow">{person.title}</p>}
+                  <h3 className={`${person.title ? 'mt-2' : ''} text-3xl text-obsidian`}>{person.name}</h3>
+                  {person.bio && <p className="mt-2 text-sm leading-7 text-obsidian/75">{person.bio}</p>}
+                </div>
+              </motion.li>
+            )
+          })}
         </motion.ul>
       </div>
     </section>
