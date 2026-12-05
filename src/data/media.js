@@ -24,7 +24,7 @@ const slots = {
   cutting: slot('Precision cutting', 'Multi-blade circular saw cutting a raw Kuppam granite block into slabs', 764, 1024),
   polishing: slot('Surface processing and polishing', 'Skilled operator polishing a granite slab on the rotary arm polishing bed', 764, 1024),
   inspection: slot('Slab inspection', 'Freshly cut granite slabs arranged in the yard for inspection and batch sorting', 632, 721),
-  dispatch: slot('Packaging and dispatch', 'Bundled Kuppam White and Kuppam Green slabs strapped on a flatbed lorry for delivery', 896, 1200),
+  dispatch: slot('Packaging and dispatch', 'Bundled Kuppam White and Kuppam Green slabs strapped with protective padding on a flatbed lorry', 768, 1024),
   'stock-yard': slot('Stock yard', 'Panoramic view of the Orbit Granites cutting shed, gantry crane, and stock yard', 1264, 848),
   crane: slot('Crane handling', 'Heavy industrial overhead gantry crane at the granite facility', 896, 1200),
   premises: slot('Premises', 'Clean granite-finished facility walkway and palm-lined campus', 1264, 848),
