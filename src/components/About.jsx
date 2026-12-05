@@ -54,48 +54,51 @@ export default function About() {
           Dedicated leadership overseeing granite processing, quality inspection, and wholesale supply from Krishnagiri.
         </Heading>
         <motion.ul
-          className={`mt-12 grid gap-8 sm:grid-cols-2 ${leadership.length > 2 ? 'lg:grid-cols-3' : 'max-w-4xl'}`}
-          variants={stagger}
+          className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          variants={{ show: { transition: { staggerChildren: reduce ? 0 : 0.1 } } }}
           initial="hidden"
           whileInView="show"
-          viewport={once}
+          viewport={{ once: true, amount: 0.2 }}
         >
           {leadership.map((person) => (
             <motion.li
               key={person.id}
-              variants={reveal}
-              whileHover={reduce ? undefined : { y: -4 }}
-              transition={{ duration: 0.35, ease: EASE }}
-              className="group border border-obsidian/15 bg-soft p-5 transition-colors duration-300 hover:border-bronze/60"
+              variants={{
+                hidden: { opacity: 0, y: reduce ? 0 : 18 },
+                show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.5, ease: EASE } },
+              }}
+              className="group border border-obsidian/15 bg-soft p-5 transition-colors duration-300 hover:border-bronze/60 sm:last:col-span-2 sm:last:mx-auto sm:last:w-full sm:last:max-w-[calc(50%-1rem)] lg:last:col-span-1 lg:last:max-w-none"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-obsidian/5">
+              <div className="aspect-[4/5] overflow-hidden bg-obsidian/5">
                 {person.photo ? (
                   <img
                     src={person.photo}
-                    alt={`${person.name}, ${person.title}`}
+                    alt={person.title ? `${person.name}, ${person.title}` : person.name}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className={`h-full w-full object-cover ${person.objectPosition ?? 'object-center'} ${
+                      reduce ? '' : 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                    }`}
                   />
                 ) : (
                   <div
                     role="img"
-                    aria-label={`Portrait placeholder for ${person.title}`}
+                    aria-label={`Portrait pending for ${person.name}`}
                     className="flex h-full w-full flex-col items-center justify-center border border-dashed border-obsidian/20 bg-ivory/70 p-4 text-center"
                   >
                     <span className="flex size-12 items-center justify-center rounded-full border border-bronze/35 bg-soft text-bronze">
                       <User aria-hidden="true" className="size-5" strokeWidth={1.4} />
                     </span>
                     <span className="mt-3 text-[0.62rem] font-bold uppercase tracking-[0.22em] text-bronze">
-                      Photo pending
+                      Portrait pending
                     </span>
                   </div>
                 )}
               </div>
               <div className="pt-5">
-                <p className="eyebrow">{person.title}</p>
-                <h3 className="mt-2 text-3xl text-obsidian">{person.name}</h3>
-                <p className="mt-2 text-sm leading-7 text-obsidian/75">{person.bio}</p>
+                {person.title && <p className="eyebrow">{person.title}</p>}
+                <h3 className={`${person.title ? 'mt-2' : ''} text-3xl text-obsidian`}>{person.name}</h3>
+                {person.bio && <p className="mt-2 text-sm leading-7 text-obsidian/75">{person.bio}</p>}
               </div>
             </motion.li>
           ))}

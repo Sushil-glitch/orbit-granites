@@ -19,27 +19,36 @@ export const company = {
   gstin: '33AAEF08060G1ZD',
 }
 
+const leadershipFiles = import.meta.glob('../assets/leadership/*.{webp,jpg,jpeg,png}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+const leadershipById = Object.fromEntries(
+  Object.entries(leadershipFiles).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url]),
+)
+
 export const leadership = [
   {
-    id: 'founder',
-    name: '[Founder Name]',
-    title: 'Founder',
-    bio: 'Leadership profile pending confirmation. Update name, biography, and portrait in src/data/company.js.',
-    photo: null,
+    id: 'zakir-hussain-s',
+    name: 'Zakir Hussain S',
+    title: null,
+    photo: leadershipById['zakir-hussain-s'] ?? null,
+    objectPosition: 'object-top',
   },
   {
-    id: 'partner',
-    name: '[Partner Name]',
+    id: 'thasneem',
+    name: 'Thasneem',
     title: 'Partner',
-    bio: 'Leadership profile pending confirmation. Update name, biography, and portrait in src/data/company.js.',
-    photo: null,
+    photo: leadershipById['thasneem'] ?? null,
+    objectPosition: 'object-top',
   },
   {
-    id: 'co-founder-md',
-    name: '[Co-Founder & Managing Director Name]',
-    title: 'Co-Founder & Managing Director',
-    bio: 'Leadership profile pending confirmation. Update name, biography, and portrait in src/data/company.js.',
-    photo: null,
+    id: 'ashwaque-hussain-z',
+    name: 'Ashwaque Hussain Z',
+    title: 'Managing Director & Partner',
+    photo: leadershipById['ashwaque-hussain-z'] ?? null,
+    objectPosition: 'object-center',
   },
 ]
 
