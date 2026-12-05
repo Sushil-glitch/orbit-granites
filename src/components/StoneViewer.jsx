@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { ChevronLeft, ChevronRight, RotateCw } from 'lucide-react'
-import { products, specs } from '../data/products.js'
+import { signatureProducts as products, specs } from '../data/products.js'
 import { EASE } from '../lib/motion.js'
 import Heading from './Heading.jsx'
 import Photo from './Photo.jsx'

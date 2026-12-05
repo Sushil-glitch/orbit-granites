@@ -20,7 +20,7 @@ export default function App() {
       <div id="top-sentinel" aria-hidden="true" className="absolute top-0 h-10 w-px" />
       <Navbar />
       <main id="main" tabIndex={-1}>
-        <div data-page className="contents"><Hero /><About /><Collections /><StoneViewer onEnquire={setProduct} /><Factory /><Supply /></div>
+        <div data-page className="contents"><Hero /><About /><Collections onEnquire={setProduct} /><StoneViewer onEnquire={setProduct} /><Factory /><Supply /></div>
         <Gallery />
         <div data-page className="contents"><Contact product={product} onProduct={setProduct} /></div>
       </main>

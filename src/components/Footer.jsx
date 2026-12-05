@@ -1,5 +1,5 @@
 import { company, nav } from '../data/company.js'
-import { products } from '../data/products.js'
+import { signatureProducts as products } from '../data/products.js'
 import Reveal from './Reveal.jsx'
 import Wordmark from './Wordmark.jsx'
 

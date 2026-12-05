@@ -19,6 +19,23 @@ export const company = {
   gstin: '33AAEF08060G1ZD',
 }
 
+export const leadership = [
+  {
+    id: 'founder',
+    name: '[Founder Name]',
+    title: 'Founder',
+    bio: 'Leadership profile pending confirmation. Update name, title, biography, and portrait in src/data/company.js.',
+    photo: null,
+  },
+  {
+    id: 'ceo',
+    name: '[CEO Name]',
+    title: 'Chief Executive Officer',
+    bio: 'Leadership profile pending confirmation. Update name, title, biography, and portrait in src/data/company.js.',
+    photo: null,
+  },
+]
+
 export const nav = [
   ['home', 'Home'],
   ['collections', 'Collections'],
