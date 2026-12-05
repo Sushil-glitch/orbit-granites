@@ -85,6 +85,20 @@ export const products = [
     publicImage: './images/granites/absolute-black.jpg',
     gallery: [],
   },
+  {
+    id: 'tan-brown',
+    name: 'Tan Brown',
+    signature: false,
+    availability: 'Availability on enquiry',
+    thickness: CONFIRM,
+    summary: 'Rich dark brown granite with black and warm copper-brown mineral flecks. Supplied subject to enquiry and confirmation.',
+    supply: 'Availability on enquiry',
+    character: 'Dark brown with black and copper flecks',
+    photo: null,
+    yardPhoto: null,
+    publicImage: './images/granites/tan-brown.jpg',
+    gallery: [],
+  },
 ]
 
 export const signatureProducts = products.filter((p) => p.signature)

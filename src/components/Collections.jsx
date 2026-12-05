@@ -281,7 +281,7 @@ export default function Collections({ onEnquire }) {
             ))}
           </div>
           <p className="text-xs text-stone">
-            Drag, swipe, or use Left/Right arrow keys to browse all six varieties.
+            Drag, swipe, or use Left/Right arrow keys to browse all {products.length} varieties.
           </p>
         </div>
       </div>
