@@ -32,6 +32,6 @@ export const gallery = [
   ['cutting', 'Cutting', 'lg:col-span-4 aspect-[4/5]'],
   ['polishing', 'Polishing', 'lg:col-span-4 aspect-[4/5]'],
   ['inspection', 'Inspection', 'lg:col-span-4 aspect-[4/5]'],
-  ['premises', 'Premises', 'lg:col-span-7 aspect-[16/11]'],
-  ['dispatch', 'Dispatch', 'lg:col-span-5 aspect-[4/3]'],
+  ['premises', 'Premises', 'lg:col-span-7 aspect-[16/10]'],
+  ['dispatch', 'Dispatch', 'lg:col-span-5 aspect-[10/9]'],
 ]

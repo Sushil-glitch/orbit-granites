@@ -36,7 +36,7 @@ export default function Factory() {
             </div>
             <ol ref={list}>
               {chapters.map(([id, title, text], i) => (
-                <li key={id} className="flex flex-col justify-center py-8 lg:min-h-[70svh] lg:py-12">
+                <li key={id} className="flex flex-col justify-center py-8 lg:min-h-[48svh] lg:py-10">
                   <Reveal>
                     <div className="mb-6 aspect-[4/3] overflow-hidden lg:hidden"><Photo id={id} /></div>
                     <p className="eyebrow">Chapter 0{i + 1}</p>

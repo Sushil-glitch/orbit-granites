@@ -33,19 +33,20 @@ function GraniteCard({ product, onEnquire, reduce }) {
         ) : (
           <div
             role="img"
-            aria-label={`${product.name} photograph pending (${product.publicImage})`}
-            className="pending flex h-full w-full flex-col items-center justify-center p-6 text-center"
+            aria-label={`${product.name} — ${product.character}. Sample photograph available on enquiry.`}
+            className="pending flex h-full w-full flex-col justify-between p-6 pt-16"
           >
-            <span className="flex size-12 items-center justify-center border border-champagne/40 bg-obsidian/85 text-champagne">
-              <ImageOff aria-hidden="true" className="size-5" strokeWidth={1.4} />
-            </span>
-            <span className="mt-4 text-[0.62rem] font-bold uppercase tracking-[0.24em] text-champagne">
-              Image pending
-            </span>
-            <span className="mt-1 font-display text-2xl text-soft">{product.name}</span>
-            <span className="mt-2 max-w-[14rem] text-[0.7rem] leading-5 text-stone">
-              Add licensed asset at <code className="text-soft/85">{product.publicImage}</code>
-            </span>
+            <div className="my-auto border border-champagne/30 bg-obsidian/90 p-5 text-left">
+              <span className="flex items-center gap-2 text-[0.62rem] font-bold uppercase tracking-[0.22em] text-champagne">
+                <ImageOff aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
+                Sample photo on enquiry
+              </span>
+              <p className="mt-2 font-display text-3xl text-soft">{product.name}</p>
+              <p className="mt-2 text-xs leading-6 text-stone">{product.character}</p>
+              <div className="mt-4 border-t border-champagne/20 pt-3 text-[0.7rem] text-soft/80">
+                Request current lot photos, slab dimensions &amp; finishes via WhatsApp or the enquiry form below.
+              </div>
+            </div>
           </div>
         )}
         <span className="absolute left-4 top-4 border border-champagne/45 bg-obsidian/90 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-champagne">
