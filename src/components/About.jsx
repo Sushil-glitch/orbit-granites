@@ -28,7 +28,7 @@ export default function About() {
             </div>
             <div>
               <dt className="font-bold uppercase tracking-[0.16em] text-bronze">Standard Cut</dt>
-              <dd className="mt-1 text-sm text-obsidian/85">20 mm Wholesale Slabs</dd>
+              <dd className="mt-1 text-sm text-obsidian/85">18 mm Wholesale Slabs</dd>
             </div>
           </dl>
         </div>

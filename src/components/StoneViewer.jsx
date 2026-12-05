@@ -74,7 +74,7 @@ export default function StoneViewer({ onEnquire }) {
       <div className="wrap grid items-center gap-14 lg:grid-cols-2" onKeyDown={onKeyDown}>
         <div>
           <Heading id="experience-title" eyebrow="The signature experience" title="Specialists in Kuppam White & Kuppam Green.">
-            Our core specialization: precision-cut 20 mm Kuppam White and Kuppam Green granite slabs. Turn a slab over for its specification, then send us your enquiry.
+            Our core specialization: precision-cut 18 mm Kuppam White and Kuppam Green granite slabs. Turn a slab over for its specification, then send us your enquiry.
           </Heading>
           <div role="group" aria-label="Choose a granite" className="mt-10 flex flex-wrap gap-x-8">
             {products.map((p, i) => (

@@ -42,7 +42,7 @@ export default function Hero() {
         </motion.div>
         <motion.div variants={reveal} className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-champagne/30 pt-3">
           <a href="#about" className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.2em]">Scroll to discover<ArrowDown aria-hidden="true" className="size-4 text-champagne" /></a>
-          <p className="text-xs text-stone">Kuppam White · Kuppam Green · 20 mm</p>
+          <p className="text-xs text-stone">Kuppam White · Kuppam Green · 18 mm</p>
         </motion.div>
       </motion.div>
     </section>

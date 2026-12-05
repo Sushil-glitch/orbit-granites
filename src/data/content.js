@@ -10,7 +10,7 @@ export const highlights = [
 
 export const chapters = [
   ['selection', 'Stone selection', 'The work begins with the stone itself: choosing material for Kuppam White and Kuppam Green slab supply.'],
-  ['cutting', 'Precision cutting', 'Granite blocks are cut into slabs. Our product range is supplied at 20 mm thickness.'],
+  ['cutting', 'Precision cutting', 'Granite blocks are cut into slabs. Our product range is supplied at 18 mm thickness.'],
   ['polishing', 'Surface processing and polishing', 'Slab surfaces are processed and polished. Tell us the finish you need and we will confirm what we can supply.'],
   ['inspection', 'Inspection', 'Slabs are looked over before they move on to packing. Ask us about any check your order needs.'],
   ['dispatch', 'Packaging and dispatch', 'Slabs are prepared and sent out to showrooms and bulk buyers. Delivery terms are confirmed with each enquiry.'],
