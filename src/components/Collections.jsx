@@ -139,7 +139,7 @@ export default function Collections({ onEnquire }) {
   const [perView, setPerView] = useState(getPerView)
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [autoplay, setAutoplay] = useState(() => !reduce)
+  const [autoplay, setAutoplay] = useState(false)
 
   const maxIndex = Math.max(0, products.length - perView)
 

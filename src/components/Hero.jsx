@@ -16,7 +16,7 @@ export default function Hero() {
   const y = useTransform(smooth, [0, 1], ['0%', '8%'])
 
   return (
-    <section ref={ref} id="home" aria-labelledby="hero-title" className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden">
+    <section ref={ref} id="home" aria-labelledby="hero-title" className="relative isolate flex min-h-[min(100svh,56rem)] flex-col justify-end overflow-hidden">
       <motion.div className="absolute inset-0 -z-20" style={{ y: reduce ? 0 : y }}>
         <motion.div className="h-full w-full" initial={{ scale: reduce ? 1 : 1.06 }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease: EASE }}>
           <Photo id="hero" eager label={false} />

@@ -12,26 +12,36 @@ export default function About() {
   const reduce = useReducedMotion()
   return (
     <section id="about" aria-labelledby="about-title" className="light section">
-      <div className="wrap grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:sticky lg:top-24 lg:col-span-5">
           <MaskImage className="aspect-[4/5]"><Photo id="about" /></MaskImage>
-          <motion.p className="relative -mt-10 ml-auto flex w-fit items-end gap-4 bg-obsidian px-7 py-5 text-soft sm:-mt-16"
+          <motion.p className="relative -mt-10 ml-auto flex w-fit items-end gap-4 bg-obsidian px-6 py-4 text-soft sm:-mt-14"
             initial={{ opacity: 0, x: reduce ? 0 : 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={once}
             transition={{ duration: 0.8, ease: EASE }}>
-            <span className="font-display text-8xl leading-[0.8] text-champagne sm:text-9xl">15</span>
+            <span className="font-display text-7xl leading-[0.8] text-champagne sm:text-8xl">15</span>
             <span className="eyebrow !text-soft">Years of<br />experience</span>
           </motion.p>
+          <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-obsidian/15 pt-5 text-xs">
+            <div>
+              <dt className="font-bold uppercase tracking-[0.16em] text-bronze">Specialization</dt>
+              <dd className="mt-1 text-sm text-obsidian/85">Kuppam White &amp; Kuppam Green</dd>
+            </div>
+            <div>
+              <dt className="font-bold uppercase tracking-[0.16em] text-bronze">Standard Cut</dt>
+              <dd className="mt-1 text-sm text-obsidian/85">20 mm Wholesale Slabs</dd>
+            </div>
+          </dl>
         </div>
-        <div className="lg:col-span-6 lg:col-start-7">
+        <div className="lg:col-span-7">
           <Heading id="about-title" eyebrow="About Orbit Granites" title="Cut with precision in Krishnagiri." />
-          <Reveal as="p" className="lead mt-8">{company.about}</Reveal>
-          <motion.ul className="mt-12 border-t border-obsidian/15" variants={stagger} initial="hidden" whileInView="show" viewport={once}>
+          <Reveal as="p" className="lead mt-6">{company.about}</Reveal>
+          <motion.ul className="mt-8 border-t border-obsidian/15" variants={stagger} initial="hidden" whileInView="show" viewport={once}>
             {highlights.map(([Icon, title, text]) => (
-              <motion.li key={title} variants={reveal} className="flex gap-5 border-b border-obsidian/15 py-6">
-                <Icon aria-hidden="true" className="mt-1 size-6 shrink-0 text-bronze" strokeWidth={1.3} />
+              <motion.li key={title} variants={reveal} className="flex gap-4 border-b border-obsidian/15 py-4">
+                <Icon aria-hidden="true" className="mt-1 size-5 shrink-0 text-bronze" strokeWidth={1.3} />
                 <div>
                   <h3 className="text-2xl">{title}</h3>
-                  <p className="mt-1 text-sm leading-7 text-obsidian/75">{text}</p>
+                  <p className="mt-1 text-sm leading-6 text-obsidian/75">{text}</p>
                 </div>
               </motion.li>
             ))}
@@ -39,7 +49,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="wrap mt-24 border-t border-obsidian/15 pt-16 lg:mt-32 lg:pt-24">
+      <div className="wrap mt-16 border-t border-obsidian/15 pt-12 lg:mt-20 lg:pt-16">
         <Heading id="leadership-title" eyebrow="Meet Our Leadership" title="Guided by industry experience.">
           Dedicated leadership overseeing granite processing, quality inspection, and wholesale supply from Krishnagiri.
         </Heading>
