@@ -15,7 +15,7 @@ const slot = (label, alt, width, height) => ({ label, alt, width, height })
 
 const slots = {
   hero: slot('Hero: stone or factory photograph', 'Orbit Granites cutting shed, gantry crane, and slab stock yard in Krishnagiri', 1024, 767),
-  about: slot('Cutting facility, Krishnagiri', 'Orbit Granites cutting facility and administrative office in Krishnagiri', 768, 1024),
+  about: slot('Cutting facility, Krishnagiri', 'Orbit Granites slab stock yard and cutting facility in Krishnagiri', 764, 1024),
   'kuppam-white': slot('Kuppam White texture reference', 'Kuppam White 18 mm granite texture and architectural presentation', 896, 1200),
   'kuppam-white-yard': slot('Kuppam White stock yard', 'Stacked precision-cut Kuppam White slabs in the stock yard', 1264, 848),
   'kuppam-green': slot('Kuppam Green product reference', 'Kuppam Green granite kitchen showcase with natural wave patterns', 896, 1200),
