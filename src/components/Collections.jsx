@@ -30,6 +30,17 @@ function GraniteCard({ product, onEnquire, reduce }) {
           <div className={`h-full w-full ${reduce ? '' : 'transition-transform duration-700 ease-out group-hover:scale-[1.04]'}`}>
             <Photo id={activePhotoId} />
           </div>
+        ) : product.publicImage ? (
+          <div className={`h-full w-full ${reduce ? '' : 'transition-transform duration-700 ease-out group-hover:scale-[1.04]'}`}>
+            <img
+              src={product.publicImage}
+              alt={`${product.name} granite slab`}
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+              className="h-full w-full object-cover"
+            />
+          </div>
         ) : (
           <div
             role="img"

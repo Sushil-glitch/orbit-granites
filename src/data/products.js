@@ -10,13 +10,10 @@ export const products = [
     summary: 'Precision-cut Kuppam White slabs for granite showrooms and bulk buyers.',
     supply: 'Showroom and bulk slabs',
     character: 'Light grey-white speckled granite',
-    photo: 'kuppam-white',
-    yardPhoto: 'kuppam-white-yard',
-    publicImage: '/images/granites/kuppam-white.webp',
-    gallery: [
-      { id: 'kuppam-white', label: 'Slab' },
-      { id: 'kuppam-white-yard', label: 'Stock yard' },
-    ],
+    photo: null,
+    yardPhoto: null,
+    publicImage: './images/granites/kuppam-white.jpg',
+    gallery: [],
   },
   {
     id: 'kuppam-green',
@@ -27,13 +24,10 @@ export const products = [
     summary: 'Kuppam Green slabs with natural wave patterns, in various sizes and patterns.',
     supply: 'Various sizes and patterns',
     character: 'Green-grey flowing natural waves',
-    photo: 'kuppam-green',
-    yardPhoto: 'kuppam-green-yard',
-    publicImage: '/images/granites/kuppam-green.webp',
-    gallery: [
-      { id: 'kuppam-green', label: 'Showcase' },
-      { id: 'kuppam-green-yard', label: 'Stock yard' },
-    ],
+    photo: null,
+    yardPhoto: null,
+    publicImage: './images/granites/kuppam-green.webp',
+    gallery: [],
   },
   {
     id: 'ruby-red',
@@ -46,7 +40,7 @@ export const products = [
     character: 'Red granite with dark mineral flecks',
     photo: null,
     yardPhoto: null,
-    publicImage: '/images/granites/ruby-red.webp',
+    publicImage: './images/granites/ruby-red.webp',
     gallery: [],
   },
   {
@@ -60,7 +54,7 @@ export const products = [
     character: 'Black granite with gold/copper flecks',
     photo: null,
     yardPhoto: null,
-    publicImage: '/images/granites/black-galaxy.webp',
+    publicImage: './images/granites/black-galaxy.webp',
     gallery: [],
   },
   {
@@ -74,7 +68,7 @@ export const products = [
     character: 'White-grey flowing dark veins',
     photo: null,
     yardPhoto: null,
-    publicImage: '/images/granites/viscount-white.webp',
+    publicImage: './images/granites/viscount-white.jpg',
     gallery: [],
   },
   {
@@ -88,7 +82,7 @@ export const products = [
     character: 'Deep, nearly uniform black stone',
     photo: null,
     yardPhoto: null,
-    publicImage: '/images/granites/absolute-black.webp',
+    publicImage: './images/granites/absolute-black.jpg',
     gallery: [],
   },
 ]

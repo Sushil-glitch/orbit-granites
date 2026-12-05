@@ -3,7 +3,6 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'mo
 import { ArrowDown, MapPin } from 'lucide-react'
 import { company } from '../data/company.js'
 import { EASE, reveal } from '../lib/motion.js'
-import { photo } from '../data/media.js'
 import Photo from './Photo.jsx'
 
 const lines = ['Trusted Wholesale', 'Granite Manufacturers', '& Suppliers']
@@ -45,13 +44,7 @@ export default function Hero() {
           <a href="#about" className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.2em]">Scroll to discover<ArrowDown aria-hidden="true" className="size-4 text-champagne" /></a>
           <p className="text-xs text-stone">Kuppam White · Kuppam Green · 20 mm</p>
         </motion.div>
-        {/* Removed automatically once src/assets/photos/hero.webp exists. */}
-        <HeroPending />
       </motion.div>
     </section>
   )
-}
-
-function HeroPending() {
-  return photo('hero').src ? null : <p className="absolute right-4 top-22 text-[0.65rem] uppercase tracking-[0.2em] text-stone">Hero photo pending</p>
 }

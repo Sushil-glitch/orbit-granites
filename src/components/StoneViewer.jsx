@@ -107,7 +107,18 @@ export default function StoneViewer({ onEnquire }) {
                     <button ref={front} type="button" onClick={() => flip(true)} className="relative block h-full w-full text-left focus-visible:-outline-offset-4">
                       <AnimatePresence initial={false}>
                         <motion.span key={product.id} className="absolute inset-0 block" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
-                          <Photo id={product.photo} />
+                          {product.publicImage ? (
+                            <img
+                              src={product.publicImage}
+                              alt={`${product.name} granite slab`}
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <Photo id={product.photo} />
+                          )}
                         </motion.span>
                       </AnimatePresence>
                       <span className="absolute inset-x-0 bottom-0 block bg-linear-to-t from-obsidian via-obsidian/85 to-transparent p-6 pt-20">
