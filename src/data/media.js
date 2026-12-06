@@ -22,7 +22,7 @@ const slots = {
   'kuppam-green-yard': slot('Kuppam Green stock yard', 'Natural wave-patterned Kuppam Green slabs stacked in the stock yard', 948, 636),
   selection: slot('Stone selection', 'Raw granite quarry block selection and extraction for slab processing', 1024, 1024),
   cutting: slot('Precision cutting', 'Multi-blade circular saw cutting a raw Kuppam granite block into slabs', 764, 1024),
-  polishing: slot('Surface processing and polishing', 'Skilled operator polishing a granite slab on the rotary arm polishing bed', 764, 1024),
+  polishing: slot('Surface processing and polishing', 'Orbit Granites team polishing a Kuppam Green granite slab on the rotary arm polishing bed', 898, 1024),
   inspection: slot('Slab inspection', 'Freshly cut granite slabs laid out across the yard for inspection and batch sorting', 1024, 786),
   dispatch: slot('Packaging and dispatch', 'Bundled Kuppam White and Kuppam Green slabs strapped with protective padding on a flatbed lorry', 768, 1024),
   'stock-yard': slot('Stock yard', 'Panoramic view of the Orbit Granites cutting shed, gantry crane, and stock yard', 1264, 848),

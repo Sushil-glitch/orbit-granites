@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion } from 'motion/react'
 import { ChevronLeft, ChevronRight, ImageOff, MessageCircle, Pause, Play } from 'lucide-react'
 import { products } from '../data/products.js'
 import { whatsappUrl } from '../lib/enquiry.js'
@@ -7,6 +7,7 @@ import Heading from './Heading.jsx'
 import Photo from './Photo.jsx'
 
 const SPRING = { type: 'spring', stiffness: 260, damping: 30, mass: 0.9 }
+const PX_PER_SEC = 42
 
 function getPerView() {
   if (typeof window === 'undefined') return 3
@@ -28,14 +29,14 @@ function GraniteCard({ product, onEnquire, reduce }) {
       <div className="relative aspect-[4/5] overflow-hidden bg-obsidian">
         {activePhotoId ? (
           <div className={`h-full w-full ${reduce ? '' : 'transition-transform duration-700 ease-out group-hover:scale-[1.04]'}`}>
-            <Photo id={activePhotoId} />
+            <Photo id={activePhotoId} eager />
           </div>
         ) : product.publicImage ? (
           <div className={`h-full w-full ${reduce ? '' : 'transition-transform duration-700 ease-out group-hover:scale-[1.04]'}`}>
             <img
               src={product.publicImage}
               alt={`${product.name} granite slab`}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               draggable="false"
               className="h-full w-full object-cover"
@@ -134,45 +135,83 @@ function GraniteCard({ product, onEnquire, reduce }) {
   )
 }
 
+const loopedProducts = [...products, ...products]
+
 export default function Collections({ onEnquire }) {
   const reduce = useReducedMotion()
+  const viewportRef = useRef(null)
+  const animRef = useRef(null)
   const [perView, setPerView] = useState(getPerView)
+  const [cardWidth, setCardWidth] = useState(0)
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [autoplay, setAutoplay] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const [autoplay, setAutoplay] = useState(() => !reduce)
 
-  const maxIndex = Math.max(0, products.length - perView)
+  const x = useMotionValue(0)
+  const halfWidth = cardWidth * products.length
+
+  const wrapX = useCallback(
+    (val) => {
+      if (halfWidth <= 0) return 0
+      let next = val % halfWidth
+      if (next > 0) next -= halfWidth
+      return next
+    },
+    [halfWidth],
+  )
 
   useEffect(() => {
-    const onResize = () => {
-      const next = getPerView()
-      setPerView(next)
-      setIndex((i) => Math.min(i, Math.max(0, products.length - next)))
+    const measure = () => {
+      const pv = getPerView()
+      setPerView(pv)
+      if (viewportRef.current) {
+        setCardWidth(viewportRef.current.clientWidth / pv)
+      }
     }
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
+    measure()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    if (ro && viewportRef.current) ro.observe(viewportRef.current)
+    window.addEventListener('resize', measure)
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
   }, [])
 
   useEffect(() => {
-    if (reduce) setAutoplay(false)
-  }, [reduce])
+    if (reduce) {
+      setAutoplay(false)
+      animRef.current?.stop()
+      x.set(-index * cardWidth)
+    }
+  }, [reduce, index, cardWidth, x])
 
-  useEffect(() => {
-    if (reduce || !autoplay || paused || maxIndex === 0) return
-    const timer = window.setInterval(() => {
-      setIndex((i) => (i >= maxIndex ? 0 : i + 1))
-    }, 5500)
-    return () => window.clearInterval(timer)
-  }, [reduce, autoplay, paused, maxIndex])
+  useAnimationFrame((_, delta) => {
+    if (reduce || !autoplay || paused || dragging || halfWidth <= 0) return
+    const stepPx = (PX_PER_SEC * Math.min(delta, 50)) / 1000
+    const next = wrapX(x.get() - stepPx)
+    x.set(next)
+    const active = Math.round(Math.abs(next) / cardWidth) % products.length
+    if (active !== index) setIndex(active)
+  })
 
-  const step = (delta) => {
-    setIndex((i) => {
-      const next = i + delta
-      if (next < 0) return maxIndex
-      if (next > maxIndex) return 0
-      return next
-    })
+  const goTo = (targetIndex) => {
+    const wrappedIdx = ((targetIndex % products.length) + products.length) % products.length
+    setIndex(wrappedIdx)
+    if (cardWidth <= 0) return
+    animRef.current?.stop()
+    const current = wrapX(x.get())
+    x.set(current)
+    const targetX = -wrappedIdx * cardWidth
+    if (reduce) {
+      x.set(targetX)
+      return
+    }
+    animRef.current = animate(x, targetX, SPRING)
   }
+
+  const step = (delta) => goTo(index + delta)
 
   const onKeyDown = (e) => {
     if (e.key === 'ArrowLeft') {
@@ -197,7 +236,7 @@ export default function Collections({ onEnquire }) {
                 type="button"
                 onClick={() => setAutoplay((v) => !v)}
                 aria-pressed={autoplay}
-                aria-label={autoplay ? 'Pause carousel autoplay' : 'Start carousel autoplay'}
+                aria-label={autoplay ? 'Pause carousel glide' : 'Start carousel glide'}
                 className="btn btn-line !size-12 !p-0"
               >
                 {autoplay ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
@@ -212,7 +251,7 @@ export default function Collections({ onEnquire }) {
               <ChevronLeft aria-hidden="true" />
             </button>
             <p aria-live="polite" className="min-w-16 text-center text-xs font-bold tracking-[0.2em] text-stone">
-              0{index + 1} / 0{maxIndex + 1}
+              0{index + 1} / 0{products.length}
             </p>
             <button
               type="button"
@@ -226,6 +265,7 @@ export default function Collections({ onEnquire }) {
         </div>
 
         <div
+          ref={viewportRef}
           role="region"
           aria-roledescription="carousel"
           aria-label="Granite varieties"
@@ -240,23 +280,33 @@ export default function Collections({ onEnquire }) {
           className="-mx-2.5 mt-12 overflow-hidden focus-visible:outline-offset-4"
         >
           <motion.ul
-            className="flex touch-pan-y cursor-grab active:cursor-grabbing"
-            style={{ width: `${(products.length / perView) * 100}%` }}
-            animate={{ x: `-${(index * 100) / products.length}%` }}
-            transition={reduce ? { duration: 0 } : SPRING}
+            style={{ x }}
+            className="flex touch-pan-y will-change-transform cursor-grab active:cursor-grabbing"
             drag={reduce ? false : 'x'}
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.14}
-            onDragStart={() => setPaused(true)}
+            dragConstraints={halfWidth > 0 ? { left: -halfWidth, right: 0 } : undefined}
+            dragElastic={0.08}
+            onDragStart={() => {
+              animRef.current?.stop()
+              setDragging(true)
+              setPaused(true)
+            }}
             onDragEnd={(_, info) => {
-              if (info.offset.x < -50 || info.velocity.x < -300) step(1)
-              else if (info.offset.x > 50 || info.velocity.x > 300) step(-1)
+              setDragging(false)
+              setPaused(false)
+              if (cardWidth <= 0) return
+              const current = wrapX(x.get())
+              x.set(current)
+              let nearest = Math.round(Math.abs(current) / cardWidth)
+              if (info.velocity.x < -250) nearest += 1
+              else if (info.velocity.x > 250) nearest -= 1
+              goTo(nearest)
             }}
           >
-            {products.map((product) => (
+            {loopedProducts.map((product, i) => (
               <li
-                key={product.id}
-                style={{ width: `${100 / products.length}%` }}
+                key={`${product.id}-${i}`}
+                style={{ width: cardWidth > 0 ? `${cardWidth}px` : `${100 / perView}%` }}
+                aria-hidden={i >= products.length ? true : undefined}
                 className="shrink-0 px-2.5"
               >
                 <GraniteCard product={product} onEnquire={onEnquire} reduce={reduce} />
@@ -267,12 +317,12 @@ export default function Collections({ onEnquire }) {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-champagne/20 pt-5">
           <div className="flex items-center gap-2" role="group" aria-label="Carousel slide progress">
-            {Array.from({ length: maxIndex + 1 }, (_, i) => (
+            {products.map((p, i) => (
               <button
-                key={i}
+                key={p.id}
                 type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Show slide ${i + 1}`}
+                onClick={() => goTo(i)}
+                aria-label={`Show ${p.name}`}
                 aria-current={index === i ? 'true' : undefined}
                 className={`h-1.5 transition-all duration-300 ${
                   index === i ? 'w-10 bg-champagne' : 'w-4 bg-champagne/30 hover:bg-champagne/60'
@@ -281,7 +331,7 @@ export default function Collections({ onEnquire }) {
             ))}
           </div>
           <p className="text-xs text-stone">
-            Drag, swipe, or use Left/Right arrow keys to browse all {products.length} varieties.
+            Hover to pause, drag, or use Left/Right arrow keys to browse all {products.length} varieties.
           </p>
         </div>
       </div>
