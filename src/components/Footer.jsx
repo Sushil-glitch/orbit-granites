@@ -25,7 +25,10 @@ export default function Footer() {
           <a className={`${link} break-all`} href={`mailto:${company.email}`}>{company.email}</a>
         </address>
       </Reveal>
-      <p className="wrap mt-14 text-xs text-stone">© {new Date().getFullYear()} {company.name}. All rights reserved. GSTIN: {company.gstin}</p>
+      <div className="wrap mt-14 flex flex-wrap items-center justify-between gap-3 text-xs text-stone">
+        <p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
+        <p>Maintained by Sushil Kumar</p>
+      </div>
     </footer>
   )
 }

@@ -31,6 +31,10 @@ export default function About() {
               <dt className="font-bold uppercase tracking-[0.16em] text-bronze">Standard Cut</dt>
               <dd className="mt-1 text-sm text-obsidian/85">18 mm Wholesale Slabs</dd>
             </div>
+            <div className="col-span-2 border-t border-obsidian/10 pt-3">
+              <dt className="font-bold uppercase tracking-[0.16em] text-bronze">GSTIN</dt>
+              <dd className="mt-1 text-sm font-semibold tracking-[0.06em] text-obsidian/90">{company.gstin}</dd>
+            </div>
           </dl>
         </div>
         <div className="lg:col-span-7">
