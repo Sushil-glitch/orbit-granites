@@ -54,11 +54,13 @@ export default function Navbar() {
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex gap-5 text-[0.8rem]">{links(null, 'inline-block py-3')}</ul>
           </nav>
-          <a href="#contact" className="btn btn-gold !hidden !px-4 md:!inline-flex">Request Wholesale Quote</a>
-          <button type="button" className="-mr-2 inline-flex size-12 items-center justify-center md:ml-0 xl:hidden"
-            aria-label="Open menu" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(true)}>
-            <Menu aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-3">
+            <a href="#contact" className="btn btn-gold !hidden !min-h-10 !px-4 !py-2 md:!inline-flex">Request Wholesale Quote</a>
+            <button type="button" className="-mr-2 inline-flex size-12 items-center justify-center xl:hidden"
+              aria-label="Open menu" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+              <Menu aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
       <AnimatePresence>
