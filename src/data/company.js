@@ -23,7 +23,7 @@ export const leadership = [
   {
     id: 'zakir-hussain-s',
     name: 'Zakir Hussain S',
-    title: null,
+    title: 'Founder',
     objectPosition: 'object-top',
   },
   {

@@ -99,8 +99,10 @@ export default function About() {
                   )}
                 </div>
                 <div className="pt-5">
-                  {person.title && <p className="eyebrow">{person.title}</p>}
-                  <h3 className={`${person.title ? 'mt-2' : ''} text-3xl text-obsidian`}>{person.name}</h3>
+                  <h3 className="text-3xl text-obsidian">{person.name}</h3>
+                  {person.title && (
+                    <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.2em] text-bronze">{person.title}</p>
+                  )}
                   {person.bio && <p className="mt-2 text-sm leading-7 text-obsidian/75">{person.bio}</p>}
                 </div>
               </motion.li>
