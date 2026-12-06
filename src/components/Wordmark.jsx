@@ -1,7 +1,14 @@
+import logo from '../assets/logo.png'
+
 export default function Wordmark() {
   return (
-    <span className="inline-block font-display text-2xl font-semibold uppercase leading-none tracking-[0.16em]">
-      Orbit <span className="text-champagne">Granites</span>
-    </span>
+    <img
+      src={logo}
+      alt="Orbit Granite — A Unit of SMR Groups"
+      width="891"
+      height="332"
+      draggable="false"
+      className="h-10 w-auto object-contain sm:h-11"
+    />
   )
 }
