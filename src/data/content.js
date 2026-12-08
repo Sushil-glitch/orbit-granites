@@ -27,8 +27,6 @@ export const destinations = [
 ]
 
 export const gallery = [
-  ['stock-yard', 'Cutting shed & stock yard', 'lg:col-span-12 aspect-[16/9]'],
-  ['cutting', 'Precision block cutting', 'lg:col-span-4 aspect-[3/4]'],
-  ['polishing', 'Slab polishing section', 'lg:col-span-4 aspect-[3/4]'],
-  ['about', 'Office & ready stock bundles', 'lg:col-span-4 aspect-[3/4]'],
+  ['stock-yard', 'Cutting shed & stock yard', 'lg:col-span-7 aspect-[4/3]'],
+  ['about', 'Office & ready stock bundles', 'lg:col-span-5 aspect-[10/11]'],
 ]

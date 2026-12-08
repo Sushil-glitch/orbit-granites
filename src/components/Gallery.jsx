@@ -26,7 +26,7 @@ export default function Gallery() {
         </Heading>
         <ul className="mt-14 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {gallery.map(([id, caption, layout], i) => (
-            <li key={id} className={`${layout.replace(/aspect-\S+/, '')} ${i === 0 ? 'sm:col-span-2' : ''}`}>
+            <li key={id} className={layout.replace(/aspect-\S+/, '')}>
               <figure>
                 <button type="button" onClick={() => setOpen(i)} aria-label={`View ${caption} larger`} className="block w-full">
                   <MaskImage hover className={layout.match(/aspect-\S+/)[0]}><Photo id={id} /></MaskImage>
