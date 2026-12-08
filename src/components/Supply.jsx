@@ -21,7 +21,7 @@ export default function Supply() {
             ))}
           </ul>
         </div>
-        <figure className="bg-obsidian p-4 text-soft sm:p-8">
+        <figure className="rounded-xl bg-obsidian p-4 text-soft sm:p-8">
           <motion.svg viewBox="0 0 500 480" className="w-full" role="img" aria-labelledby="map-desc"
             initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }}>
             <desc id="map-desc">Schematic linking Krishnagiri District to Tamil Nadu, Andhra Pradesh, Karnataka, Kerala and Sri Lanka.</desc>

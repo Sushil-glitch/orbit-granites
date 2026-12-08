@@ -7,7 +7,6 @@ import Collections from './components/Collections.jsx'
 import StoneViewer from './components/StoneViewer.jsx'
 import Factory from './components/Factory.jsx'
 import Supply from './components/Supply.jsx'
-import Gallery from './components/Gallery.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import MobileCta from './components/MobileCta.jsx'
@@ -21,7 +20,6 @@ export default function App() {
       <Navbar />
       <main id="main" tabIndex={-1}>
         <div data-page className="contents"><Hero /><About /><Collections onEnquire={setProduct} /><StoneViewer onEnquire={setProduct} /><Factory /><Supply /></div>
-        <Gallery />
         <div data-page className="contents"><Contact product={product} onProduct={setProduct} /></div>
       </main>
       <div data-page><Footer /></div>

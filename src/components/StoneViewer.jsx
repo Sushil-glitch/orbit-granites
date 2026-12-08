@@ -6,7 +6,7 @@ import { EASE } from '../lib/motion.js'
 import Heading from './Heading.jsx'
 import Photo from './Photo.jsx'
 
-const face = 'absolute inset-0 overflow-hidden border border-champagne/50 [backface-visibility:hidden]'
+const face = 'absolute inset-0 overflow-hidden rounded-xl border border-champagne/50 [backface-visibility:hidden]'
 
 export default function StoneViewer({ onEnquire }) {
   const [index, setIndex] = useState(0)
@@ -101,8 +101,8 @@ export default function StoneViewer({ onEnquire }) {
                 onPointerCancel={() => { start.current = null }} onClickCapture={onClickCapture}>
                 <motion.div className="relative h-full w-full [transform-style:preserve-3d]" initial={false}
                   animate={{ rotateY: !reduce && flipped ? 180 : 0 }} transition={{ duration: reduce ? 0 : 0.75, ease: EASE }}>
-                  {!reduce && <div aria-hidden="true" className="absolute inset-0 bg-[#5b4a2b] shadow-[0_40px_60px_-20px_rgb(0_0_0/0.8)] [transform:translateZ(-7px)]" />}
-                  {!reduce && <div aria-hidden="true" className="absolute inset-0 bg-[#2c271f] [transform:translateZ(-3px)]" />}
+                  {!reduce && <div aria-hidden="true" className="absolute inset-0 rounded-xl bg-[#5b4a2b] shadow-[0_40px_60px_-20px_rgb(0_0_0/0.8)] [transform:translateZ(-7px)]" />}
+                  {!reduce && <div aria-hidden="true" className="absolute inset-0 rounded-xl bg-[#2c271f] [transform:translateZ(-3px)]" />}
                   <motion.div className={`${face} [transform:translateZ(1px)]`} {...hiddenFace(flipped)}>
                     <button ref={front} type="button" onClick={() => flip(true)} className="relative block h-full w-full text-left focus-visible:-outline-offset-4">
                       <AnimatePresence initial={false}>

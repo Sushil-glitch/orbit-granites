@@ -5,7 +5,7 @@ import { EASE, once } from '../lib/motion.js'
 export default function MaskImage({ children, className = '', hover = false }) {
   const reduce = useReducedMotion()
   return (
-    <motion.div className={`group overflow-hidden ${className}`} initial="hidden" whileInView="show" viewport={once}>
+    <motion.div className={`group overflow-hidden rounded-xl ${className}`} initial="hidden" whileInView="show" viewport={once}>
       <motion.div className="h-full w-full"
         variants={reduce
           ? { hidden: { opacity: 0 }, show: { opacity: 1 } }

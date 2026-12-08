@@ -22,7 +22,7 @@ export default function Factory() {
         <Heading id="factory-title" eyebrow="The factory" title="From Raw Stone to Refined Surface." />
         <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="hidden lg:block">
-            <div className="sticky top-28 h-[calc(100svh-9rem)] max-h-[46rem] overflow-hidden">
+            <div className="sticky top-28 h-[calc(100svh-9rem)] max-h-[46rem] overflow-hidden rounded-xl">
               <AnimatePresence initial={false}>
                 <motion.div key={active} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
                   <Photo id={chapters[active][0]} />
@@ -38,7 +38,7 @@ export default function Factory() {
               {chapters.map(([id, title, text], i) => (
                 <li key={id} className="flex flex-col justify-center py-8 lg:min-h-[48svh] lg:py-10">
                   <Reveal>
-                    <div className="mb-6 aspect-[4/3] overflow-hidden lg:hidden"><Photo id={id} /></div>
+                    <div className="mb-6 aspect-[4/3] overflow-hidden rounded-xl lg:hidden"><Photo id={id} /></div>
                     <p className="eyebrow">Chapter 0{i + 1}</p>
                     <h3 className="mt-4 text-4xl lg:text-5xl">{title}</h3>
                     <p className="lead mt-4">{text}</p>

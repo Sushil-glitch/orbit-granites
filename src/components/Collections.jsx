@@ -24,7 +24,7 @@ function GraniteCard({ product, onEnquire, reduce }) {
   return (
     <article
       id={product.id}
-      className="group flex h-full flex-col border border-champagne/25 bg-charcoal/70 transition-colors duration-300 hover:border-champagne/60"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-champagne/25 bg-charcoal/70 transition-colors duration-300 hover:border-champagne/60"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-obsidian">
         {activePhotoId ? (

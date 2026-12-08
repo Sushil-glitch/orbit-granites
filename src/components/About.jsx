@@ -16,7 +16,7 @@ export default function About() {
       <div className="wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:col-span-5">
           <MaskImage className="aspect-[4/5]"><Photo id="about" /></MaskImage>
-          <motion.p className="relative -mt-10 ml-auto flex w-fit items-end gap-4 bg-obsidian px-6 py-4 text-soft sm:-mt-14"
+          <motion.p className="relative -mt-10 ml-auto flex w-fit items-end gap-4 rounded-lg bg-obsidian px-6 py-4 text-soft sm:-mt-14"
             initial={{ opacity: 0, x: reduce ? 0 : 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={once}
             transition={{ duration: 0.8, ease: EASE }}>
             <span className="font-display text-7xl leading-[0.8] text-champagne sm:text-8xl">15</span>
@@ -70,9 +70,9 @@ export default function About() {
                   hidden: { opacity: 0, y: reduce ? 0 : 18 },
                   show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.5, ease: EASE } },
                 }}
-                className="group border border-obsidian/15 bg-soft p-5 transition-colors duration-300 hover:border-bronze/60 sm:last:col-span-2 sm:last:mx-auto sm:last:w-full sm:last:max-w-[calc(50%-1rem)] lg:last:col-span-1 lg:last:max-w-none"
+                className="group rounded-xl border border-obsidian/15 bg-soft p-5 transition-colors duration-300 hover:border-bronze/60 sm:last:col-span-2 sm:last:mx-auto sm:last:w-full sm:last:max-w-[calc(50%-1rem)] lg:last:col-span-1 lg:last:max-w-none"
               >
-                <div className="aspect-[4/5] overflow-hidden bg-obsidian/5">
+                <div className="aspect-[4/5] overflow-hidden rounded-lg bg-obsidian/5">
                   {portrait ? (
                     <img
                       src={portrait}
