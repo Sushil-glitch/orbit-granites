@@ -22,7 +22,7 @@ export const destinations = [
   { name: 'Andhra Pradesh', x: 330, y: 85, note: 'Domestic slab deliveries' },
   { name: 'Karnataka', x: 95, y: 120, note: 'Domestic slab deliveries' },
   { name: 'Kerala', x: 90, y: 340, note: 'Domestic slab deliveries' },
-  { name: 'Tamil Nadu', x: 255, y: 320, note: 'Domestic slab deliveries; home of our cutting facility' },
+  { name: 'Tamil Nadu', x: 255, y: 320, note: 'Krishnagiri facility & state-wide supply' },
   { name: 'Sri Lanka', x: 405, y: 420, note: 'Export shipments delivered' },
 ]
 
