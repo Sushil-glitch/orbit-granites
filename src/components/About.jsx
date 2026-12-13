@@ -55,7 +55,7 @@ export default function About() {
           Dedicated leadership overseeing granite processing, quality inspection, and wholesale supply from Krishnagiri.
         </Heading>
         <motion.ul
-          className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-10 grid max-w-4xl gap-8 sm:grid-cols-2"
           variants={{ show: { transition: { staggerChildren: reduce ? 0 : 0.1 } } }}
           initial="hidden"
           whileInView="show"
@@ -70,7 +70,7 @@ export default function About() {
                   hidden: { opacity: 0, y: reduce ? 0 : 18 },
                   show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.5, ease: EASE } },
                 }}
-                className="group rounded-xl border border-obsidian/15 bg-soft p-5 transition-colors duration-300 hover:border-bronze/60 sm:last:col-span-2 sm:last:mx-auto sm:last:w-full sm:last:max-w-[calc(50%-1rem)] lg:last:col-span-1 lg:last:max-w-none"
+                className="group rounded-xl border border-obsidian/15 bg-soft p-5 transition-colors duration-300 hover:border-bronze/60"
               >
                 <div className="aspect-[4/5] overflow-hidden rounded-lg bg-obsidian/5">
                   {portrait ? (

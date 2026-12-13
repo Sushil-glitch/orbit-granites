@@ -8,7 +8,7 @@ export const company = {
   about:
     'With 15 years of proven industry experience, Orbit Granites is a dedicated granite processing and wholesale supply company. Operating from our cutting facility in Krishnagiri District, Tamil Nadu, we specialize in precision-cut Kuppam White and Kuppam Green granite slabs tailored for granite showrooms, wholesalers, and bulk buyers.',
   address,
-  mapUrl: 'https://maps.app.goo.gl/cfBE48836Ljb9bwQ7?g_st=iw',
+  mapUrl: 'https://maps.app.goo.gl/FLRaEoBZPQ42ymWN7',
   whatsapp: '919790255537',
   phones: [
     { tel: '+918300640889', label: '+91 83006 40889' },
@@ -24,12 +24,6 @@ export const leadership = [
     id: 'zakir-hussain-s',
     name: 'Zakir Hussain S',
     title: 'Founder',
-    objectPosition: 'object-top',
-  },
-  {
-    id: 'thasneem',
-    name: 'Thasneem',
-    title: 'Partner',
     objectPosition: 'object-top',
   },
   {

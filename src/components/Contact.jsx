@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MessageCircle, Phone, Mail, MapPin } from 'lucide-react'
+import { MessageCircle, Phone, Mail, MapPin, Navigation } from 'lucide-react'
 import { company } from '../data/company.js'
 import { products } from '../data/products.js'
 import { validate, whatsappUrl } from '../lib/enquiry.js'
@@ -64,10 +64,15 @@ export default function Contact({ product, onProduct }) {
               <Mail aria-hidden="true" className="size-4 shrink-0 text-bronze" />{company.email}
             </a>
             <p className="flex gap-3 py-3 leading-7"><MapPin aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-bronze" />{company.address}</p>
-            <a className="inline-flex min-h-11 items-center font-bold underline underline-offset-4" href={company.mapUrl} target="_blank" rel="noopener noreferrer">
-              Find the address on Google Maps
+            <a
+              className="btn btn-gold mt-3 inline-flex items-center gap-2.5"
+              href={company.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Navigation aria-hidden="true" className="size-4" />
+              Get Directions on Google Maps
             </a>
-            <p className="pt-3 text-obsidian/75">GSTIN: {company.gstin}</p>
           </address>
         </div>
         <Reveal className="lg:col-span-6 lg:col-start-7">
