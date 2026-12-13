@@ -24,24 +24,24 @@ export default function Hero() {
       </motion.div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-obsidian via-obsidian/70 to-obsidian/45" />
 
-      <motion.div className="wrap pb-6 pt-24 sm:pb-8 sm:pt-28" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.1 } } }}>
+      <motion.div className="wrap pb-5 pt-20 sm:pb-8 sm:pt-28" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.1 } } }}>
         <motion.p variants={reveal} className="eyebrow flex items-center gap-2"><MapPin aria-hidden="true" className="size-4" />Krishnagiri District, Tamil Nadu</motion.p>
-        <h1 id="hero-title" className="mt-4">
+        <h1 id="hero-title" className="mt-3 sm:mt-4">
           <span className="sr-only">ORBIT GRANITES — {company.tagline}</span>
           <span aria-hidden="true">
             <span className="block overflow-hidden"><motion.span variants={line} className="block font-sans text-xs font-bold uppercase tracking-[0.42em] sm:text-base">Orbit Granites</motion.span></span>
-            <span className="mt-3 block text-[clamp(2rem,5vw,4.75rem)] leading-[1.04]">
+            <span className="mt-2.5 block text-[clamp(1.85rem,5vw,4.75rem)] leading-[1.04] sm:mt-3">
               {lines.map((text) => <span key={text} className="block overflow-hidden pb-[0.06em]"><motion.span variants={line} className="block">{text}</motion.span></span>)}
             </span>
           </span>
         </h1>
-        <motion.p variants={reveal} className="mt-4 max-w-2xl text-sm leading-7 text-soft/85 sm:text-base sm:leading-8">{company.subheadline}</motion.p>
-        <motion.div variants={reveal} className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <motion.p variants={reveal} className="mt-3 max-w-2xl text-sm leading-6 text-soft/85 sm:mt-4 sm:text-base sm:leading-8">{company.subheadline}</motion.p>
+        <motion.div variants={reveal} className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:gap-3">
           <a href="#collections" className="btn btn-gold">Explore Collections</a>
           <a href="#contact" className="btn btn-line">Request Wholesale Quote</a>
         </motion.div>
-        <motion.div variants={reveal} className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-champagne/30 pt-3">
-          <a href="#about" className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.2em]">Scroll to discover<ArrowDown aria-hidden="true" className="size-4 text-champagne" /></a>
+        <motion.div variants={reveal} className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-champagne/30 pt-3 sm:mt-7">
+          <a href="#collections" className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.2em]">Scroll to discover<ArrowDown aria-hidden="true" className="size-4 text-champagne" /></a>
           <p className="text-xs text-stone">Kuppam White · Kuppam Green · 18 mm</p>
         </motion.div>
       </motion.div>

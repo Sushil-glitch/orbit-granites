@@ -36,10 +36,10 @@ export const leadership = [
 
 export const nav = [
   ['home', 'Home'],
-  ['collections', 'Collections'],
-  ['experience', 'Experience'],
-  ['factory', 'Factory'],
+  ['collections', 'Our Collections'],
+  ['experience', 'Signature Stones'],
+  ['factory', 'Behind the Stones'],
   ['supply', 'Supply Network'],
-  ['about', 'About'],
-  ['contact', 'Contact'],
+  ['about', 'About Orbit'],
+  ['contact', 'Contact Us'],
 ]

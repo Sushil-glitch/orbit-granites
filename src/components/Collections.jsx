@@ -227,7 +227,7 @@ export default function Collections({ onEnquire }) {
     <section id="collections" aria-labelledby="collections-title" className="section bg-obsidian">
       <div className="wrap">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <Heading id="collections-title" eyebrow="The collections" title="Signature supply & enquiry range.">
+          <Heading id="collections-title" eyebrow="Our Collections" title="Signature supply & enquiry range.">
             Precision-cut 18 mm Kuppam White and Kuppam Green slabs for showrooms and bulk buyers, alongside additional granite varieties available on enquiry.
           </Heading>
           <div className="flex items-center gap-3 self-start lg:self-auto">

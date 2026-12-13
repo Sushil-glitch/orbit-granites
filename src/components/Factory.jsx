@@ -19,7 +19,7 @@ export default function Factory() {
   return (
     <section id="factory" aria-labelledby="factory-title" className="section bg-obsidian">
       <div className="wrap">
-        <Heading id="factory-title" eyebrow="The factory" title="From Raw Stone to Refined Surface." />
+        <Heading id="factory-title" eyebrow="Behind the Stones" title="From Raw Stone to Refined Surface." />
         <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="hidden lg:block">
             <div className="sticky top-28 h-[calc(100svh-9rem)] max-h-[46rem] overflow-hidden rounded-xl">

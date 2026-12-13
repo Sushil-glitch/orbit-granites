@@ -34,7 +34,7 @@ export default function About() {
           </dl>
         </div>
         <div className="lg:col-span-7">
-          <Heading id="about-title" eyebrow="About Orbit Granites" title="Cut with precision in Krishnagiri." />
+          <Heading id="about-title" eyebrow="About Orbit" title="Cut with precision in Krishnagiri." />
           <Reveal as="p" className="lead mt-6">{company.about}</Reveal>
           <motion.ul className="mt-8 border-t border-obsidian/15" variants={stagger} initial="hidden" whileInView="show" viewport={once}>
             {highlights.map(([Icon, title, text]) => (

@@ -52,7 +52,7 @@ export default function Navbar() {
         <div className="wrap flex h-18 items-center justify-between gap-4">
           <a href="#home" className="inline-flex min-h-11 items-center max-[400px]:[&>span]:text-lg"><Wordmark /></a>
           <nav aria-label="Main" className="hidden xl:block">
-            <ul className="flex gap-5 text-[0.8rem]">{links(null, 'inline-block py-3')}</ul>
+            <ul className="flex gap-4 whitespace-nowrap text-[0.8rem] 2xl:gap-6">{links(null, 'inline-block py-3')}</ul>
           </nav>
           <div className="flex items-center gap-3">
             <a href="#contact" className="btn btn-gold !hidden !min-h-10 !px-4 !py-2 md:!inline-flex">Request Wholesale Quote</a>

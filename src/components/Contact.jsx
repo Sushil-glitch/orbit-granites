@@ -48,7 +48,7 @@ export default function Contact({ product, onProduct }) {
     <section id="contact" aria-labelledby="contact-title" className="light section">
       <div className="wrap grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Heading id="contact-title" eyebrow="Contact" title="Let’s Bring Your Vision to Life.">
+          <Heading id="contact-title" eyebrow="Contact Us" title="Let’s Bring Your Vision to Life.">
             Tell us which granite you need and where it is going. Dimensions, finishes, quantities and delivery terms are confirmed directly with you.
           </Heading>
           <address className="mt-10 space-y-1 border-t border-obsidian/15 pt-6 text-sm not-italic">
