@@ -39,7 +39,7 @@ export default function Hero() {
         <motion.div variants={reveal} className="mt-5 flex flex-wrap gap-2.5 sm:mt-6 sm:gap-3">
           <a href="#collections" className="btn btn-gold">Explore Collections</a>
           <a href="./orbit-granites-catalogue.pdf" download="Orbit-Granites-Catalogue.pdf" className="btn btn-line">
-            <Download aria-hidden="true" className="size-4 text-champagne" />Request Wholesale Quote
+            <Download aria-hidden="true" className="size-4 text-champagne" />Download Quote
           </a>
         </motion.div>
         <motion.div variants={reveal} className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-champagne/30 pt-3 sm:mt-7">
