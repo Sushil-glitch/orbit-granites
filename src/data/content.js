@@ -25,8 +25,3 @@ export const destinations = [
   { name: 'Tamil Nadu', x: 255, y: 320, note: 'Krishnagiri facility & state-wide supply' },
   { name: 'Sri Lanka', x: 405, y: 420, note: 'Export shipments delivered' },
 ]
-
-export const gallery = [
-  ['stock-yard', 'Cutting shed & stock yard', 'lg:col-span-7 aspect-[4/3]'],
-  ['about', 'Office & ready stock bundles', 'lg:col-span-5 aspect-[10/11]'],
-]
