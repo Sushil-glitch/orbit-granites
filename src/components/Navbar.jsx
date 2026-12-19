@@ -55,7 +55,7 @@ export default function Navbar() {
             <ul className="flex gap-4 whitespace-nowrap text-[0.8rem] 2xl:gap-6">{links(null, 'inline-block py-3')}</ul>
           </nav>
           <div className="flex items-center gap-3">
-            <a href="#contact" className="btn btn-gold !hidden !min-h-10 !px-4 !py-2 md:!inline-flex">Request Wholesale Quote</a>
+            <a href="./orbit-granites-catalogue.pdf" download="Orbit-Granites-Catalogue.pdf" className="btn btn-gold !hidden !min-h-10 !px-4 !py-2 md:!inline-flex">Request Wholesale Quote</a>
             <button type="button" className="-mr-2 inline-flex size-12 items-center justify-center xl:hidden"
               aria-label="Open menu" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(true)}>
               <Menu aria-hidden="true" />
@@ -74,7 +74,7 @@ export default function Navbar() {
             </div>
             <nav aria-label="Mobile" className="wrap pb-12">
               <ul className="mt-4">{links(go, 'flex min-h-14 items-center font-display text-3xl')}</ul>
-              <a href="#contact" onClick={(e) => go(e, 'contact')} className="btn btn-gold mt-8 w-full">Request Wholesale Quote</a>
+              <a href="./orbit-granites-catalogue.pdf" download="Orbit-Granites-Catalogue.pdf" onClick={() => setOpen(false)} className="btn btn-gold mt-8 w-full">Request Wholesale Quote</a>
             </nav>
           </motion.div>
         )}
