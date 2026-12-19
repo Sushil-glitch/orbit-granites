@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion } from 'motion/react'
-import { ChevronLeft, ChevronRight, ImageOff, MessageCircle, Pause, Play } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, ImageOff, MessageCircle, Pause, Play } from 'lucide-react'
 import { products } from '../data/products.js'
 import { whatsappUrl } from '../lib/enquiry.js'
 import Heading from './Heading.jsx'
@@ -333,6 +333,14 @@ export default function Collections({ onEnquire }) {
           <p className="text-xs text-stone">
             Hover to pause, drag, or use Left/Right arrow keys to browse all {products.length} varieties.
           </p>
+          <a
+            href="./orbit-granites-catalogue.pdf"
+            download="Orbit-Granites-Catalogue.pdf"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-champagne hover:underline"
+          >
+            <Download aria-hidden="true" className="size-4" />
+            Download Quote PDF
+          </a>
         </div>
       </div>
     </section>

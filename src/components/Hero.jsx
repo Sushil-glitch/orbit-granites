@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
-import { ArrowDown, MapPin } from 'lucide-react'
+import { ArrowDown, Download, MapPin } from 'lucide-react'
 import { company } from '../data/company.js'
 import { EASE, reveal } from '../lib/motion.js'
 import Photo from './Photo.jsx'
@@ -36,9 +36,12 @@ export default function Hero() {
           </span>
         </h1>
         <motion.p variants={reveal} className="mt-3 max-w-2xl text-sm leading-6 text-soft/85 sm:mt-4 sm:text-base sm:leading-8">{company.subheadline}</motion.p>
-        <motion.div variants={reveal} className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:gap-3">
+        <motion.div variants={reveal} className="mt-5 flex flex-wrap gap-2.5 sm:mt-6 sm:gap-3">
           <a href="#collections" className="btn btn-gold">Explore Collections</a>
           <a href="#contact" className="btn btn-line">Request Wholesale Quote</a>
+          <a href="./orbit-granites-catalogue.pdf" download="Orbit-Granites-Catalogue.pdf" className="btn btn-line">
+            <Download aria-hidden="true" className="size-4 text-champagne" />Download Quote
+          </a>
         </motion.div>
         <motion.div variants={reveal} className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-champagne/30 pt-3 sm:mt-7">
           <a href="#collections" className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.2em]">Scroll to discover<ArrowDown aria-hidden="true" className="size-4 text-champagne" /></a>
