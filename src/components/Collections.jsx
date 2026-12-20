@@ -339,7 +339,7 @@ export default function Collections({ onEnquire }) {
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-champagne hover:underline"
           >
             <Download aria-hidden="true" className="size-4" />
-            Download Quote PDF
+            Download Quote
           </a>
         </div>
       </div>
